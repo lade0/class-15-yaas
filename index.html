@@ -1,0 +1,69 @@
+<html>
+    <head>
+        <title>sorting michaels album</title>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+<style>
+
+body { background: lavender; }
+
+h1, h3 { color: darkviolet; }
+
+.box { background: white; color: darkviolet; }
+
+</style>
+    </head>
+    <body>
+        <div class="container py-4">
+            <h1>my playlist sorta</h1>
+            <p>come help me sort songs from my album</p>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">song names</h3>
+                    <button class="btn btn-primary" onclick="sortAZ()">Sort A-Z</button>
+                    <button class="btn btn-primary" onclick="sortZA()">Sort Z-A</button>
+                    <div id="nameresult"class="box p-3 mt-3 rounded"></div>
+                </div>
+            </div>
+        </div>
+         <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">play count</h3>
+                    <button class="btn btn-primary" onclick="SortLeast()">least played first</button>
+                    <button class="btn btn-primary" onclick="SortMost()">most played first</button>
+                    <div id="countresult"class="box p-3 mt-3 rounded"></div>
+                </div>
+            </div>
+        </div>
+         <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">mapping</h3>
+                    <button class="btn btn-primary" onclick="mapSongs()">Map Songs</button>
+                    <div id="mapresult"class="box p-3 mt-3 rounded"></div>
+                </div>
+            </div>
+        </div>
+        <script>
+        var songs = ["Deji the third","mouth to mouth","yes it's that bad","return of the mack","bad mouth pussycat"]
+           var plays = [320, 85, 210, 50, 175]; // TOPIC 3
+
+document.getElementById("nameresult").innerHTML = "Songs: " + songs;
+
+document.getElementById("countresult").innerHTML = "Plays: " + plays;
+
+document.getElementById("mapresult").innerHTML = "Press the button above!";
+
+function sortAZ() { songs.sort(); document.getElementById("nameresult").innerHTML = "A to Z: " + songs; }
+
+function sortZA() { songs.sort(); songs.reverse(); document.getElementById("nameresult").innerHTML = "Z to A: " + songs; }
+
+function SortLeast() { plays.sort(function(a,b){return a-b;}); document.getElementById("countresult").innerHTML = "Least played first: " + plays; }
+
+function SortMost() { plays.sort(function(a,b){return b-a;}); document.getElementById("countresult").innerHTML = "Most played first: " + plays; }
+
+function mapSongs() { var l = plays.map(function(c){return c+" plays";}); document.getElementById("mapresult").innerHTML = "Labelled: " + l; }
+        </script>
+        
+    </body>
+</html>
